@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GED 107 – Ethics Comprehensive Multiple-Choice Reviewer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .option-card:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+    .nav-dot {
+      transition: all 0.12s ease;
+    }
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">GED 107 – Ethics Reviewer</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">80-Item Complete Coverage Quiz &amp; Study Guide</p>
+        </div>
+      </div>
+
+      <!-- View Tabs -->
+      <nav class="flex items-center bg-slate-100 p-1 rounded-xl shrink-0" aria-label="Main navigation">
+        <button id="tab-quiz" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm">
+          <i data-lucide="list-checks" class="w-4 h-4"></i>
+          <span>Quiz</span>
+        </button>
+        <button id="tab-notes" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Study Notes</span>
+          <span class="sm:hidden">Notes</span>
+        </button>
+        <button id="tab-stats" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Mastery</span>
+          <span class="sm:hidden">Stats</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+    <!-- ==================== QUIZ VIEW ==================== -->
+    <section id="view-quiz" class="space-y-5">
+
+      <!-- Control Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Topic Selector -->
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+            <label for="topic-select" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Lesson:</label>
+            <select id="topic-select" class="text-sm font-medium bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 max-w-full flex-1 sm:flex-none sm:min-w-[270px]">
+              <option value="all">All Lessons (80 Items)</option>
+              <option value="model">1. The 7-Step Moral Reasoning Model (15)</option>
+              <option value="reason_emotion">2. Reason, Emotion &amp; Impartiality (15)</option>
+              <option value="will">3. Good Will, Free Will &amp; Moral Action (9)</option>
+              <option value="metaethics">4. Meta-Ethics: Subjectivism &amp; Theories (18)</option>
+              <option value="guidelines">5. Feelings &amp; Practical Guidelines (8)</option>
+              <option value="theology">6. Reason &amp; Faith in Theology (6)</option>
+              <option value="scenarios_distinctions">7. Scenarios &amp; Important Distinctions (9)</option>
+              <option value="missed">Missed Items Only</option>
+              <option value="flagged">Flagged Items Only</option>
+            </select>
+          </div>
+
+          <!-- Mode & Utility Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1" role="group" aria-label="Quiz mode">
+              <button id="mode-practice" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition">Practice</button>
+              <button id="mode-exam" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Exam Mode</button>
+            </div>
+            <button id="btn-shuffle" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition" title="Shuffle question and option order">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+              <span>Shuffle</span>
+            </button>
+            <button id="btn-open-reset" type="button" class="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 flex items-center gap-1.5 transition" title="Reset quiz progress">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Progress Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-medium text-slate-600">
+            <span>Item <strong id="stat-current" class="text-slate-900">1</strong> of <strong id="stat-total" class="text-slate-900">80</strong></span>
+            <span>Answered: <strong id="stat-answered" class="text-indigo-700">0</strong></span>
+            <span id="stat-score-wrap">Score: <strong id="stat-score" class="text-emerald-700">0</strong> (<span id="stat-pct">0%</span>)</span>
+            <span>Flagged: <strong id="stat-flagged" class="text-amber-600">0</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="exam-timer-badge" class="hidden px-2.5 py-1 rounded-lg bg-slate-900 text-white font-mono text-xs font-semibold">00:00</span>
+            <button id="btn-submit-exam" type="button" class="hidden px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shadow-sm">
+              Submit Exam
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-quiz-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="inbox" class="w-6 h-6"></i>
+        </div>
+        <h2 id="empty-title" class="text-base font-bold text-slate-900">No items in this filter yet</h2>
+        <p id="empty-desc" class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Switch back to All Lessons to continue practicing.</p>
+        <button id="btn-back-all" type="button" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+          Show All 80 Items
+        </button>
+      </div>
+
+      <!-- Main Quiz Workspace Grid -->
+      <div id="quiz-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Question Card Column -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+            <!-- Question Meta Row -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-topic-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                  Topic
+                </span>
+                <span id="q-number-badge" class="text-xs font-semibold text-slate-400">
+                  #1
+                </span>
+              </div>
+              <button id="btn-flag" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 flex items-center gap-1.5 transition">
+                <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                <span id="btn-flag-label">Flag</span>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-5">
+              Loading question...
+            </h2>
+
+            <!-- Options Container -->
+            <div id="options-container" class="space-y-2.5"></div>
+
+            <!-- Explanation Box -->
+            <div id="explanation-box" class="hidden mt-5 p-4 rounded-xl border text-sm leading-relaxed">
+              <div class="flex items-start gap-2.5">
+                <div id="explanation-icon" class="mt-0.5 shrink-0"></div>
+                <div class="space-y-1">
+                  <p id="explanation-status" class="font-bold"></p>
+                  <p id="explanation-text" class="text-slate-700"></p>
+                  <p id="explanation-source" class="text-xs font-medium text-slate-500 pt-1"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Navigation Controls -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button id="btn-prev" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-semibold text-slate-700 flex items-center gap-1.5 transition">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Previous</span>
+              </button>
+
+              <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400 font-medium">
+                <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded">A–D</kbd> answer
+                <span>·</span>
+                <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded">←/→</kbd> navigate
+                <span>·</span>
+                <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded">F</kbd> flag
+              </div>
+
+              <button id="btn-next" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-semibold text-white flex items-center gap-1.5 transition shadow-sm">
+                <span id="btn-next-label">Next</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Exam Submitted Banner -->
+          <div id="exam-result-banner" class="hidden bg-indigo-950 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Exam Completed</p>
+                <h3 id="exam-result-headline" class="text-xl sm:text-2xl font-extrabold mt-0.5">0 / 80 (0%)</h3>
+                <p id="exam-result-sub" class="text-sm text-indigo-200 mt-1">Review each item below or retry only the questions you missed.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="btn-retry-missed-banner" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold transition">
+                  Retry Missed Items
+                </button>
+                <button id="btn-view-mastery-banner" type="button" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition">
+                  Topic Breakdown
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900">Question Navigator</h3>
+            <span id="nav-count-label" class="text-xs font-medium text-slate-500">80 items</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-slate-500 mb-3 pb-3 border-b border-slate-100">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> Current</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Correct</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Wrong</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Flagged</span>
+          </div>
+
+          <!-- Number Grid -->
+          <div id="navigator-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-6 gap-1.5 max-h-[340px] overflow-y-auto pr-1"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== STUDY NOTES VIEW ==================== -->
+    <section id="view-notes" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Complete GED 107 Ethics Study Reviewer</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Every lesson, definition, memory cue, comparison table, scenario, and distinction from your handout.</p>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="notes-search" type="text" placeholder="Search terms, theories, cues..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+      </div>
+
+      <div id="notes-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== MASTERY / STATS VIEW ==================== -->
+    <section id="view-stats" class="hidden space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overall Accuracy</p>
+          <p id="m-accuracy" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">0%</p>
+          <p id="m-accuracy-sub" class="text-xs text-slate-500 mt-1">0 of 0 answered</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Completed</p>
+          <p id="m-completed" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0 / 80</p>
+          <p id="m-completed-sub" class="text-xs text-slate-500 mt-1">0% of full reviewer</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Missed Items</p>
+          <p id="m-missed" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0</p>
+          <button id="btn-practice-missed" type="button" class="mt-1.5 text-xs font-semibold text-indigo-600 hover:underline">Practice missed &rarr;</button>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Flagged Items</p>
+          <p id="m-flagged" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
+          <button id="btn-practice-flagged" type="button" class="mt-1.5 text-xs font-semibold text-indigo-600 hover:underline">Review flagged &rarr;</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Mastery by Lesson</h2>
+            <p class="text-xs text-slate-500">Click any lesson to jump straight into its multiple-choice items.</p>
+          </div>
+        </div>
+        <div id="mastery-topic-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-900">Reset Quiz Progress?</h3>
+      </div>
+      <p class="text-sm text-slate-600 mb-5">This clears all your recorded answers, exam scores, and flagged items so you can start fresh across all 80 questions.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">Cancel</button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // COMPLETE 80-ITEM QUESTION BANK — 100% COVERAGE OF GED 107 ETHICS REVIEWER
+    // =========================================================================
+    const TOPICS = [
+      { id: 'model', name: '1. The 7-Step Moral Reasoning Model', short: '7-Step Model' },
+      { id: 'reason_emotion', name: '2. Reason, Emotion & Impartiality', short: 'Reason & Impartiality' },
+      { id: 'will', name: '3. Good Will, Free Will & Moral Action', short: 'Good Will & Free Will' },
+      { id: 'metaethics', name: '4. Meta-Ethics: Subjectivism & Theories', short: 'Meta-Ethics' },
+      { id: 'guidelines', name: '5. Feelings & Practical Guidelines', short: 'Practical Guidelines' },
+      { id: 'theology', name: '6. Reason & Faith in Theology', short: 'Reason & Faith' },
+      { id: 'scenarios_distinctions', name: '7. Scenarios & Important Distinctions', short: 'Scenarios & Distinctions' }
+    ];
+
+    const QUESTIONS = [
+      // ===================== 1. THE 7-STEP MORAL REASONING MODEL (15) =====================
+      {
+        id: 1,
+        topic: 'model',
+        source: 'Section 1: The 7-Step Moral Reasoning Model (Overview)',
+        q: 'What is the primary purpose of the 7-Step Moral Reasoning Model?',
+        options: [
+          'To provide an organized way to respond to ethical problems instead of reacting immediately or letting emotions and personal relationships control the decision',
+          'To replace personal conscience with strict legal penalties and institutional policies',
+          'To ensure decisions are made as quickly as possible based on gut instinct',
+          'To prioritize personal relationships and social harmony over objective facts'
+        ],
+        answer: 0,
+        explanation: 'The 7-Step Moral Reasoning Model provides an organized way to respond to ethical problems instead of reacting immediately or allowing emotions and personal relationships to control the decision.'
+      },
+      {
+        id: 2,
+        topic: 'model',
+        source: 'Section 1: Step 1 – Stop and think',
+        q: 'Which step of the 7-Step Moral Reasoning Model means "Pause before acting" and helps prevent impulsive, emotion-driven reactions?',
+        options: [
+          'Clarify goals',
+          'Stop and think',
+          'Determine facts',
+          'Monitor and modify'
+        ],
+        answer: 1,
+        explanation: 'Stop and think is the first step: pause before acting to help prevent impulsive, emotion-driven reactions.'
+      },
+      {
+        id: 3,
+        topic: 'model',
+        source: 'Section 1: Step 1 – Stop and think',
+        q: 'Why is "Stop and think" placed as the very first step in the 7-Step Moral Reasoning Model?',
+        options: [
+          'It immediately identifies who is at fault before gathering evidence',
+          'It guarantees that every option will have zero negative consequences',
+          'It helps prevent impulsive, emotion-driven reactions before acting',
+          'It allows you to finalize your decision without consulting anyone else'
+        ],
+        answer: 2,
+        explanation: 'The reviewer notes that pausing before acting in Step 1 (Stop and think) helps prevent impulsive, emotion-driven reactions.'
+      },
+      {
+        id: 4,
+        topic: 'model',
+        source: 'Section 1: Step 2 – Clarify goals',
+        q: 'In the 7-Step Moral Reasoning Model, what do you do during the "Clarify goals" step?',
+        options: [
+          'Check what actually happened by verifying rumors and observations',
+          'Identify what you are trying to protect or achieve',
+          'Observe what happens after carrying out your chosen action',
+          'List all possible ways to report misconduct through proper channels'
+        ],
+        answer: 1,
+        explanation: 'Clarify goals means identifying what you are trying to protect or achieve (such as fairness, honesty, safety, financial integrity, and trust).'
+      },
+      {
+        id: 5,
+        topic: 'model',
+        source: 'Section 1: Step 2 – Clarify goals',
+        q: 'Which set of examples is explicitly listed in the reviewer under "Clarify goals"?',
+        options: [
+          'Popularity, political support, friendship, family ties, and comfort',
+          'Fairness, honesty, safety, financial integrity, and trust',
+          'Sensation, desire, empathy, reward, and social approval',
+          'Syllogisms, noncognitivism, egoism, culture, and faith'
+        ],
+        answer: 1,
+        explanation: 'The reviewer specifically lists fairness, honesty, safety, financial integrity, and trust as examples of what you are trying to protect or achieve in "Clarify goals."'
+      },
+      {
+        id: 6,
+        topic: 'model',
+        source: 'Section 1: Step 3 – Determine facts',
+        q: 'What does the "Determine facts" step require you to do?',
+        options: [
+          'Check what actually happened and verify information rather than relying on rumors, assumptions, or incomplete observations',
+          'Brainstorm whether to ignore the misconduct or speak privately to the person',
+          'Commit to the best course of action after weighing consequences',
+          'Examine whether your personal feelings align with cultural approval'
+        ],
+        answer: 0,
+        explanation: 'Determine facts means checking what actually happened and verifying information rather than relying on rumors, assumptions, or incomplete observations.'
+      },
+      {
+        id: 7,
+        topic: 'model',
+        source: 'Section 1: Step 3 – Determine facts',
+        q: 'According to the "Determine facts" step, which three unreliable sources should you NOT rely on?',
+        options: [
+          'Laws, policies, and ethical standards',
+          'Rumors, assumptions, or incomplete observations',
+          'Logic, syllogisms, and acquired knowledge',
+          'Fairness, honesty, and financial integrity'
+        ],
+        answer: 1,
+        explanation: 'Determine facts explicitly warns to verify information rather than relying on rumors, assumptions, or incomplete observations.'
+      },
+      {
+        id: 8,
+        topic: 'model',
+        source: 'Section 1: Step 4 – Develop options',
+        q: 'Thinking of possible actions—such as ignoring the misconduct, speaking privately to the person, or reporting it through the proper channel—belongs to which step?',
+        options: [
+          'Clarify goals',
+          'Determine facts',
+          'Develop options',
+          'Consider consequences'
+        ],
+        answer: 2,
+        explanation: 'Develop options means thinking of possible actions. The reviewer gives those exact three examples: ignore the misconduct, speak privately to the person, or report it through the proper channel.'
+      },
+      {
+        id: 9,
+        topic: 'model',
+        source: 'Section 1: Step 5 – Consider consequences',
+        q: 'During "Consider consequences," what specific questions should you examine for each option?',
+        options: [
+          'Which option is fastest and avoids the most criticism from friends',
+          'The likely results of each option, who may be helped or harmed, and whether fairness or dishonesty will be encouraged',
+          'Whether the rumors about the incident have been confirmed by witnesses',
+          'Whether new facts have appeared after the action was already carried out'
+        ],
+        answer: 1,
+        explanation: 'Consider consequences means examining the likely results of each option—considering who may be helped or harmed and whether fairness or dishonesty will be encouraged.'
+      },
+      {
+        id: 10,
+        topic: 'model',
+        source: 'Section 1: Step 6 – Choose',
+        q: 'Which step is defined as committing to and carrying out the best course of action after evaluating the facts, goals, options, and consequences?',
+        options: [
+          'Develop options',
+          'Consider consequences',
+          'Choose',
+          'Monitor and modify'
+        ],
+        answer: 2,
+        explanation: 'Choose means to commit to and carry out the best course of action after evaluating the facts, goals, options, and consequences.'
+      },
+      {
+        id: 11,
+        topic: 'model',
+        source: 'Section 1: Step 7 – Monitor and modify',
+        q: 'What should you do in the "Monitor and modify" step of the 7-Step Moral Reasoning Model?',
+        options: [
+          'Pause before acting to prevent an impulsive emotional response',
+          'Observe what happens after acting, and make appropriate adjustments if the action does not solve the problem or new facts appear',
+          'Stick rigidly to your first decision even if new facts contradict it',
+          'Identify whether fairness, safety, or financial integrity is at stake'
+        ],
+        answer: 1,
+        explanation: 'Monitor and modify means observing what happens after acting; if the action does not solve the problem or new facts appear, make appropriate adjustments.'
+      },
+      {
+        id: 12,
+        topic: 'model',
+        source: 'Section 1: Sequence to memorize',
+        q: 'Which option shows the exact correct sequence of the 7-Step Moral Reasoning Model?',
+        options: [
+          'Stop and think → Determine facts → Clarify goals → Develop options → Consider consequences → Choose → Monitor and modify',
+          'Stop and think → Clarify goals → Determine facts → Develop options → Consider consequences → Choose → Monitor and modify',
+          'Clarify goals → Stop and think → Determine facts → Consider consequences → Develop options → Choose → Monitor and modify',
+          'Stop and think → Clarify goals → Develop options → Determine facts → Consider consequences → Monitor and modify → Choose'
+        ],
+        answer: 1,
+        explanation: 'The exact sequence to memorize is: Stop and think → Clarify goals → Determine facts → Develop options → Consider consequences → Choose → Monitor and modify.'
+      },
+      {
+        id: 13,
+        topic: 'model',
+        source: 'Section 1: Sequence to memorize',
+        q: 'In the 7-Step Moral Reasoning Model sequence, which step comes immediately AFTER "Clarify goals" and immediately BEFORE "Develop options"?',
+        options: [
+          'Stop and think',
+          'Determine facts',
+          'Consider consequences',
+          'Choose'
+        ],
+        answer: 1,
+        explanation: 'The sequence runs: Stop and think (1) → Clarify goals (2) → Determine facts (3) → Develop options (4).'
+      },
+      {
+        id: 14,
+        topic: 'model',
+        source: 'Section 1: Sequence to memorize',
+        q: 'Which step sits between "Develop options" (Step 4) and "Choose" (Step 6) in the 7-Step Moral Reasoning Model?',
+        options: [
+          'Determine facts',
+          'Clarify goals',
+          'Consider consequences',
+          'Monitor and modify'
+        ],
+        answer: 2,
+        explanation: 'Step 5 is Consider consequences, which directly follows Develop options (Step 4) and precedes Choose (Step 6).'
+      },
+      {
+        id: 15,
+        topic: 'model',
+        source: 'Section 1: Step 7 – Monitor and modify',
+        q: 'Under "Monitor and modify," what two conditions signal that you should make appropriate adjustments?',
+        options: [
+          'Friends disagree with you, or you did not receive a reward',
+          'The action does not solve the problem, or new facts appear',
+          'Your emotions feel strong, or rumors begin to spread',
+          'You have only one option, or the decision takes too long'
+        ],
+        answer: 1,
+        explanation: 'Monitor and modify states: "If the action does not solve the problem or new facts appear, make appropriate adjustments."'
+      },
+
+      // ===================== 2. REASON, EMOTION, AND IMPARTIALITY (15) =====================
+      {
+        id: 16,
+        topic: 'reason_emotion',
+        source: 'Section 2: Reason',
+        q: 'How does the reviewer define "Reason"?',
+        options: [
+          'An instinctive response influenced by past experiences',
+          'The human faculty or ability to think, understand, and form judgments through logic',
+          'The personal approval or disapproval expressed in moral statements',
+          'The ability to make free choices without external pressure'
+        ],
+        answer: 1,
+        explanation: 'Reason is defined as the human faculty or ability to think, understand, and form judgments through logic.'
+      },
+      {
+        id: 17,
+        topic: 'reason_emotion',
+        source: 'Section 2: Reason',
+        q: 'In philosophy, what is reason specifically connected with?',
+        options: [
+          'Following cultural customs and social approval without question',
+          'Drawing logical syllogisms and reaching conclusions from acquired knowledge',
+          'Suppressing all human feelings and personal empathy',
+          'Replacing religious beliefs and supernatural truths'
+        ],
+        answer: 1,
+        explanation: 'In philosophy, reason is connected with drawing logical syllogisms and reaching conclusions from acquired knowledge.'
+      },
+      {
+        id: 18,
+        topic: 'reason_emotion',
+        source: 'Section 2: Reason',
+        q: 'According to the reviewer, reason is NOT the same as which three things?',
+        options: [
+          'Logic, syllogisms, or acquired knowledge',
+          'Fairness, objectivity, or impartiality',
+          'Sensation, desire, or an automatic emotional reaction',
+          'Good Will, free will, or human dignity'
+        ],
+        answer: 2,
+        explanation: 'The reviewer states: "Reason is not the same as sensation, desire, or an automatic emotional reaction."'
+      },
+      {
+        id: 19,
+        topic: 'reason_emotion',
+        source: 'Section 2: Reason',
+        q: 'What role does reason serve in ethical living?',
+        options: [
+          'It acts as an instinctive reflex that overrides acquired knowledge',
+          'It serves as a logical guide: it helps govern emotions and directs Good Will',
+          'It eliminates the need for free will in moral responsibility',
+          'It guarantees social approval and personal reward'
+        ],
+        answer: 1,
+        explanation: 'In ethical living, reason serves as a logical guide: it helps govern emotions and directs Good Will.'
+      },
+      {
+        id: 20,
+        topic: 'reason_emotion',
+        source: 'Section 2: Emotion',
+        q: 'How is "Emotion" defined in the reviewer?',
+        options: [
+          'A logical conclusion drawn from syllogisms',
+          'An instinctive response that may be influenced by past experiences',
+          'An unbiased standard applied equally to all people',
+          'A conscious intention to do what is right because it is right'
+        ],
+        answer: 1,
+        explanation: 'Emotion is an instinctive response that may be influenced by past experiences.'
+      },
+      {
+        id: 21,
+        topic: 'reason_emotion',
+        source: 'Section 2: Emotion',
+        q: 'What is the proper role of feelings in making moral decisions?',
+        options: [
+          'Feelings must be completely ignored because they never alert you to concerns',
+          'Feelings should be the sole basis for every moral judgment',
+          'Feelings can help inform moral decisions, but they should not be the only basis for judgment',
+          'Feelings are always objective and free from personal bias'
+        ],
+        answer: 2,
+        explanation: 'Feelings can help inform moral decisions, but they should not be the only basis for judgment.'
+      },
+      {
+        id: 22,
+        topic: 'reason_emotion',
+        source: 'Section 2: Emotion',
+        q: 'Why should a person examine their feelings through reason?',
+        options: [
+          'Because feelings are always morally wrong',
+          'Because feelings may be biased toward personal desires',
+          'Because feelings are identical to logical syllogisms',
+          'Because reason eliminates human dignity'
+        ],
+        answer: 1,
+        explanation: 'Feelings may be biased toward personal desires; therefore, a person should examine them through reason.'
+      },
+      {
+        id: 23,
+        topic: 'reason_emotion',
+        source: 'Section 2: Emotion',
+        q: 'Which short maxim under the Emotion section summarizes balancing emotion and reason?',
+        options: [
+          'Follow your heart above all else',
+          'Trust only cold calculation',
+          'Listen to both your heart and your head',
+          'Let society decide what feels right'
+        ],
+        answer: 2,
+        explanation: 'The reviewer states: "Listen to both your heart and your head."'
+      },
+      {
+        id: 24,
+        topic: 'reason_emotion',
+        source: 'Section 2: Impartiality',
+        q: 'How is "Impartiality" defined in the reviewer?',
+        options: [
+          'Expressing personal disapproval toward unfair acts',
+          'Objectivity and fairness without favoritism',
+          'Choosing an action solely to maintain peace and avoid criticism',
+          'Following the moral standards approved by one’s own culture'
+        ],
+        answer: 1,
+        explanation: 'Impartiality means objectivity and fairness without favoritism.'
+      },
+      {
+        id: 25,
+        topic: 'reason_emotion',
+        source: 'Section 2: Impartiality',
+        q: 'According to the principle of impartiality, how should people be treated?',
+        options: [
+          'According to relevant facts and standards, not according to friendship, family ties, popularity, political support, or personal preference',
+          'According to personal preference and closeness of family ties',
+          'According to who offers the greatest political support or popularity',
+          'According to instinctive emotional reactions shaped by past experiences'
+        ],
+        answer: 0,
+        explanation: 'Impartiality requires treating people according to relevant facts and standards, not according to friendship, family ties, popularity, political support, or personal preference.'
+      },
+      {
+        id: 26,
+        topic: 'reason_emotion',
+        source: 'Section 2: Impartiality',
+        q: 'Which of the following is NOT listed as an improper basis for treating people under Impartiality?',
+        options: [
+          'Friendship and family ties',
+          'Popularity and political support',
+          'Personal preference',
+          'Relevant facts and standards'
+        ],
+        answer: 3,
+        explanation: 'Relevant facts and standards ARE the proper basis for impartial treatment; friendship, family ties, popularity, political support, and personal preference are the biased factors to avoid.'
+      },
+      {
+        id: 27,
+        topic: 'reason_emotion',
+        source: 'Section 2: Impartiality',
+        q: 'What are identified as the "minimum requirements for morality," and why?',
+        options: [
+          'Emotion and desire, because they motivate immediate action',
+          'Reason and impartiality, because they support clear, logical, and unbiased judgments',
+          'Faith and culture, because they enforce strict legal penalties',
+          'Reward and approval, because they encourage social harmony'
+        ],
+        answer: 1,
+        explanation: 'Reason and impartiality are minimum requirements for morality because they support clear, logical, and unbiased judgments.'
+      },
+      {
+        id: 28,
+        topic: 'reason_emotion',
+        source: 'Section 2: Situational clues',
+        q: 'Giving equal-quality work the same grade, even when one student is a favorite, is a situational clue that demonstrates:',
+        options: [
+          'Individualist Subjectivism',
+          'Impartiality',
+          'Emotivism',
+          'Moral Relativism'
+        ],
+        answer: 1,
+        explanation: 'Giving equal-quality work the same grade, even when one student is a favorite, demonstrates impartiality.'
+      },
+      {
+        id: 29,
+        topic: 'reason_emotion',
+        source: 'Section 2: Situational clues',
+        q: 'A judge withdraws from a case involving a relative. According to the reviewer, what does this action accomplish?',
+        options: [
+          'It avoids a conflict of interest and upholds impartiality',
+          'It demonstrates Simple Subjectivism and personal disapproval',
+          'It proves that free will is unnecessary in legal settings',
+          'It prioritizes family ties over relevant facts and standards'
+        ],
+        answer: 0,
+        explanation: 'A judge withdrawing from a case involving a relative avoids a conflict of interest and upholds impartiality.'
+      },
+      {
+        id: 30,
+        topic: 'reason_emotion',
+        source: 'Section 2: Reason & Impartiality',
+        q: 'Which statement accurately captures why both reason and impartiality are required together for moral judgment?',
+        options: [
+          'Reason supports clear, logical judgment while impartiality ensures unbiased fairness without favoritism',
+          'Reason replaces emotions entirely while impartiality enforces cultural relativism',
+          'Reason focuses on personal approval while impartiality focuses on past experiences',
+          'Reason creates conflict of interest while impartiality resolves syllogisms'
+        ],
+        answer: 0,
+        explanation: 'Reason and impartiality are minimum requirements for morality because they support clear, logical, and unbiased judgments—free from favoritism.'
+      },
+
+      // ===================== 3. GOOD WILL, FREE WILL, AND MORAL ACTION (9) =====================
+      {
+        id: 31,
+        topic: 'will',
+        source: 'Section 3: Good Will',
+        q: 'How does the reviewer define "Good Will"?',
+        options: [
+          'Doing good primarily to receive a reward or gain social approval',
+          'Choosing what is right because it is right, guided by reason',
+          'The capacity to make any choice regardless of moral intention',
+          'Agreeing with whatever a society or culture approves'
+        ],
+        answer: 1,
+        explanation: 'Good Will means choosing what is right because it is right, guided by reason.'
+      },
+      {
+        id: 32,
+        topic: 'will',
+        source: 'Section 3: Good Will',
+        q: 'According to the reviewer, Good Will is NOT simply doing good in order to:',
+        options: [
+          'Receive a reward, gain approval, avoid criticism, or maintain peace',
+          'Follow reason and act on moral intention',
+          'Choose what is right because it is right',
+          'Return money that does not belong to you because keeping it is wrong'
+        ],
+        answer: 0,
+        explanation: 'Good Will is not simply doing good to receive a reward, gain approval, avoid criticism, or maintain peace.'
+      },
+      {
+        id: 33,
+        topic: 'will',
+        source: 'Section 3: Good Will',
+        q: 'A cashier returns money mistakenly paid in excess because keeping money that is not theirs is wrong. What concept does this example demonstrate?',
+        options: [
+          'Moral Relativism',
+          'Reward-seeking behavior',
+          'Good Will',
+          'Ethical noncognitivism'
+        ],
+        answer: 2,
+        explanation: 'A cashier who returns money mistakenly paid in excess because keeping money that is not theirs is wrong demonstrates Good Will.'
+      },
+      {
+        id: 34,
+        topic: 'will',
+        source: 'Section 3: Good Will',
+        q: 'A person returns a found wallet rather than keeping the money because dishonesty is wrong. What does the reviewer say this demonstrates?',
+        options: [
+          'An automatic emotional reaction driven by fear of punishment',
+          'A moral decision guided by reason',
+          'Individualist Subjectivism aligned with Egoism',
+          'Maintaining peace to avoid criticism'
+        ],
+        answer: 1,
+        explanation: 'The reviewer states: "A person who returns a found wallet rather than keeping the money because dishonesty is wrong demonstrates a moral decision guided by reason."'
+      },
+      {
+        id: 35,
+        topic: 'will',
+        source: 'Section 3: Free Will and Human Dignity',
+        q: 'Complete the key relationship stated under Free Will and Human Dignity: "Loss of free will = ___."',
+        options: [
+          'Loss of logical syllogisms',
+          'Loss of one’s human dignity',
+          'Loss of social approval',
+          'Loss of cultural identity'
+        ],
+        answer: 1,
+        explanation: 'The reviewer explicitly notes: "Loss of free will = loss of one’s human dignity."'
+      },
+      {
+        id: 36,
+        topic: 'will',
+        source: 'Section 3: Free Will and Human Dignity',
+        q: 'Why is free will relevant to moral responsibility?',
+        options: [
+          'Because ethical action involves making choices',
+          'Because moral responsibility only depends on instinctive emotion',
+          'Because free will guarantees everyone will choose Good Will',
+          'Because free will prescribes strict legal penalties'
+        ],
+        answer: 0,
+        explanation: 'Free will is relevant to moral responsibility because ethical action involves making choices.'
+      },
+      {
+        id: 37,
+        topic: 'will',
+        source: 'Section 3: Free Will and Human Dignity (Remember)',
+        q: 'What is the essential difference between Good Will and Free Will highlighted in the "Remember" note?',
+        options: [
+          'Good Will concerns cultural approval; free will concerns personal preference',
+          'Good Will focuses on the moral intention to do what is right; free will concerns the ability to make choices',
+          'Good Will is an instinctive emotion; free will is a logical syllogism',
+          'Good Will applies only to judges; free will applies only to students'
+        ],
+        answer: 1,
+        explanation: 'Remember: Good Will focuses on the moral intention to do what is right; free will concerns the ability to make choices.'
+      },
+      {
+        id: 38,
+        topic: 'will',
+        source: 'Section 3: Good Will',
+        q: 'If a volunteer donates to charity solely to avoid criticism and gain praise from peers, why does this fall short of Good Will?',
+        options: [
+          'Because Good Will requires choosing what is right because it is right, not to gain approval or avoid criticism',
+          'Because volunteers lack free will when donating money',
+          'Because reason forbids charitable actions',
+          'Because impartiality prohibits helping others'
+        ],
+        answer: 0,
+        explanation: 'Good Will means choosing what is right because it is right, guided by reason—not simply doing good to receive a reward, gain approval, avoid criticism, or maintain peace.'
+      },
+      {
+        id: 39,
+        topic: 'will',
+        source: 'Section 3: Good Will & Free Will',
+        q: 'Which statement accurately pairs a faculty or concept with its exact focus in moral action?',
+        options: [
+          'Free will — focuses on the moral intention to do what is right',
+          'Good Will — concerns the ability to make choices',
+          'Reason — serves as a logical guide that directs Good Will',
+          'Emotion — guarantees loss of human dignity when absent'
+        ],
+        answer: 2,
+        explanation: 'Reason serves as a logical guide that helps govern emotions and directs Good Will, whereas Good Will focuses on moral intention and free will concerns the ability to make choices.'
+      },
+
+      // ===================== 4. META-ETHICS: SUBJECTIVISM AND OTHER THEORIES (18) =====================
+      {
+        id: 40,
+        topic: 'metaethics',
+        source: 'Section 4: Meta-Ethics Overview',
+        q: 'What does meta-ethics examine?',
+        options: [
+          'Only the legal penalties assigned by courts for crimes',
+          'The nature and meaning of moral judgments',
+          'A complete normative list of rules for how everyone should live',
+          'The steps for resolving workplace conflicts quickly'
+        ],
+        answer: 1,
+        explanation: 'Meta-ethics examines the nature and meaning of moral judgments.'
+      },
+      {
+        id: 41,
+        topic: 'metaethics',
+        source: 'Section 4: Meta-Ethics & Ethical Subjectivism',
+        q: 'How does Ethical Subjectivism differ from a normative ethical theory?',
+        options: [
+          'Ethical Subjectivism prescribes strict legal penalties, whereas normative theories do not',
+          'Ethical Subjectivism is concerned with how moral judgments depend on personal beliefs and feelings; it does not function like a normative theory that prescribes a complete set of rules for how everyone should live',
+          'Ethical Subjectivism provides a fixed list of virtues for all cultures',
+          'Ethical Subjectivism claims moral truths are objective, verifiable scientific facts'
+        ],
+        answer: 1,
+        explanation: 'Ethical Subjectivism examines how moral judgments depend on personal beliefs and feelings rather than functioning like a normative theory that prescribes strict rules, legal penalties, or a list of virtues.'
+      },
+      {
+        id: 42,
+        topic: 'metaethics',
+        source: 'Section 4: Ethical Subjectivism',
+        q: 'According to the reviewer, Ethical Subjectivism examines the nature of moral judgments rather than prescribing which three things?',
+        options: [
+          'Personal beliefs, feelings, and attitudes',
+          'Strict rules, legal penalties, or a list of virtues',
+          'Rumors, assumptions, or incomplete observations',
+          'Friendship, family ties, or popularity'
+        ],
+        answer: 1,
+        explanation: 'Ethical Subjectivism examines the nature of moral judgments rather than prescribing strict rules, legal penalties, or a list of virtues.'
+      },
+      {
+        id: 43,
+        topic: 'metaethics',
+        source: 'Section 4: Simple Subjectivism',
+        q: 'In Simple Subjectivism, what does a moral statement express?',
+        options: [
+          'The approval of a particular society or culture',
+          'The speaker’s personal approval or disapproval',
+          'The judgment of a hypothetical rational and unbiased observer',
+          'An objective, verifiable scientific fact'
+        ],
+        answer: 1,
+        explanation: 'In Simple Subjectivism, a moral statement expresses the speaker’s personal approval or disapproval.'
+      },
+      {
+        id: 44,
+        topic: 'metaethics',
+        source: 'Section 4: Simple Subjectivism (Memory Cue & Quick Comparison)',
+        q: 'Which memory cue / recall question corresponds to Simple Subjectivism?',
+        options: [
+          '“What do I approve or disapprove of?” (or “What do I approve of?”)',
+          '“What do I personally believe is morally true?”',
+          '“What does this society approve of?”',
+          '“What feeling or attitude is expressed?”'
+        ],
+        answer: 0,
+        explanation: 'Simple Subjectivism’s memory cue is “What do I approve or disapprove of?” (Quick comparison recall question: “What do I approve of?”).'
+      },
+      {
+        id: 45,
+        topic: 'metaethics',
+        source: 'Section 4: Individualist Subjectivism',
+        q: 'What determines what is morally true under Individualist Subjectivism?',
+        options: [
+          'The approval of the majority in a society or culture',
+          'The individual’s own belief or personal judgment for that individual',
+          'A hypothetical rational, imaginative, and informed observer',
+          'An emotional exclamation that makes no truth claim'
+        ],
+        answer: 1,
+        explanation: 'Under Individualist Subjectivism, the individual’s own belief or personal judgment determines what is morally true for that individual.'
+      },
+      {
+        id: 46,
+        topic: 'metaethics',
+        source: 'Section 4: Individualist Subjectivism (Memory Cue)',
+        q: 'Which memory cue belongs to Individualist Subjectivism?',
+        options: [
+          '“What do I approve or disapprove of?”',
+          '“What do I personally believe is morally true?”',
+          '“What would a rational, fully informed and unbiased observer decide?”',
+          '“What does this society approve of?”'
+        ],
+        answer: 1,
+        explanation: 'Individualist Subjectivism’s memory cue is “What do I personally believe is morally true?” (Quick comparison: “What do I personally believe is true?”).'
+      },
+      {
+        id: 47,
+        topic: 'metaethics',
+        source: 'Section 4: Individualist Subjectivism',
+        q: 'Which philosopher is associated with Individualist Subjectivism, and which viewpoint does it align with?',
+        options: [
+          'Aristotle; aligns with Virtue Ethics',
+          'Protagoras; aligns with Egoism',
+          'Kant; aligns with Good Will',
+          'Aquinas; aligns with Natural Theology'
+        ],
+        answer: 1,
+        explanation: 'The reviewer specifically associates Individualist Subjectivism with Protagoras and notes that it aligns with Egoism.'
+      },
+      {
+        id: 48,
+        topic: 'metaethics',
+        source: 'Section 4: Individualist Subjectivism',
+        q: 'What possible social challenge of Individualist Subjectivism is noted in the reviewer?',
+        options: [
+          'It forces every culture to adopt identical laws',
+          'It can make agreement on ethical standards difficult',
+          'It removes the individual’s ability to form personal beliefs',
+          'It treats moral statements as verifiable laboratory facts'
+        ],
+        answer: 1,
+        explanation: 'A possible social challenge of Individualist Subjectivism is that it can make agreement on ethical standards difficult.'
+      },
+      {
+        id: 49,
+        topic: 'metaethics',
+        source: 'Section 4: Moral Relativism',
+        q: 'According to Moral Relativism, when is an action considered morally right?',
+        options: [
+          'When it is approved by a particular society or culture',
+          'When an individual personally believes it is fine',
+          'When it expresses an intense emotional attitude',
+          'When a hypothetical unbiased observer endorses it'
+        ],
+        answer: 0,
+        explanation: 'Under Moral Relativism, an action is considered morally right when it is approved by a particular society or culture, and moral standards may vary from one culture to another.'
+      },
+      {
+        id: 50,
+        topic: 'metaethics',
+        source: 'Section 4: Moral Relativism & Quick Comparison',
+        q: 'Which recall question and key characteristic match Moral Relativism?',
+        options: [
+          '“What do I approve of?” — moral standards are identical everywhere',
+          '“What does this society approve of?” — moral standards may vary from one culture to another',
+          '“What do I personally believe is true?” — aligned with Protagoras',
+          '“What feeling or attitude is expressed?” — belongs to ethical noncognitivism'
+        ],
+        answer: 1,
+        explanation: 'Moral Relativism’s recall question is “What does this society approve of?” and it holds that moral standards may vary from one culture to another.'
+      },
+      {
+        id: 51,
+        topic: 'metaethics',
+        source: 'Section 4: Ideal Observer Theory',
+        q: 'How is moral rightness determined in Ideal Observer Theory?',
+        options: [
+          'By what the speaker emotionally approves of in the moment',
+          'By what a particular culture votes to legalize',
+          'By what a hypothetical rational and unbiased observer would decide',
+          'By what maximizes an individual’s egoistic self-interest'
+        ],
+        answer: 2,
+        explanation: 'In Ideal Observer Theory, moral rightness is determined by what a hypothetical rational and unbiased observer would decide.'
+      },
+      {
+        id: 52,
+        topic: 'metaethics',
+        source: 'Section 4: Ideal Observer Theory',
+        q: 'Which exact three qualities describe the observer in Ideal Observer Theory?',
+        options: [
+          'Emotional, spontaneous, and loyal',
+          'Rational, imaginative, and informed',
+          'Popular, influential, and traditional',
+          'Subjective, egoistic, and relativistic'
+        ],
+        answer: 1,
+        explanation: 'The reviewer specifies the three traits of the ideal observer: rational, imaginative, and informed.'
+      },
+      {
+        id: 53,
+        topic: 'metaethics',
+        source: 'Section 4: Ideal Observer Theory (Memory Cue)',
+        q: 'Which memory cue corresponds to Ideal Observer Theory?',
+        options: [
+          '“What would a rational, fully informed and unbiased observer decide?”',
+          '“What does this society approve of?”',
+          '“What do I personally believe is morally true?”',
+          '“What feeling or attitude is expressed?”'
+        ],
+        answer: 0,
+        explanation: 'Ideal Observer Theory’s memory cue is “What would a rational, fully informed and unbiased observer decide?” (Quick comparison: “What would an ideal observer decide?”).'
+      },
+      {
+        id: 54,
+        topic: 'metaethics',
+        source: 'Section 4: Emotivism',
+        q: 'To which broader meta-ethical category does Emotivism belong?',
+        options: [
+          'Normative legalism',
+          'Ethical noncognitivism',
+          'Cultural absolutism',
+          'Virtue cognitivism'
+        ],
+        answer: 1,
+        explanation: 'Emotivism belongs to ethical noncognitivism.'
+      },
+      {
+        id: 55,
+        topic: 'metaethics',
+        source: 'Section 4: Emotivism',
+        q: 'According to Emotivism, what do moral statements do?',
+        options: [
+          'Report objective, verifiable facts about the world',
+          'Express emotions or attitudes rather than report objective, verifiable facts',
+          'Prescribe strict legal penalties for every society',
+          'Summarize the judgment of a rational, imaginative, informed observer'
+        ],
+        answer: 1,
+        explanation: 'In Emotivism, moral statements express emotions or attitudes rather than report objective, verifiable facts.'
+      },
+      {
+        id: 56,
+        topic: 'metaethics',
+        source: 'Section 4: Emotivism',
+        q: 'Under Emotivism, what does saying “Stealing is wrong” actually do?',
+        options: [
+          'It reports a verifiable scientific fact about property',
+          'It expresses disapproval of stealing',
+          'It proves that all cultures share identical laws',
+          'It demonstrates logical syllogisms from acquired knowledge'
+        ],
+        answer: 1,
+        explanation: 'The reviewer uses this exact example: saying “Stealing is wrong” expresses disapproval of stealing.'
+      },
+      {
+        id: 57,
+        topic: 'metaethics',
+        source: 'Section 4: Emotivism vs Simple Subjectivism & Quick Comparison',
+        q: 'How does Emotivism differ from Simple Subjectivism, and what is Emotivism’s recall question?',
+        options: [
+          'Emotivism treats the statement as an emotional expression, not merely a report of the speaker’s personal belief; recall question: “What feeling or attitude is expressed?”',
+          'Emotivism centers on society’s culture, while Simple Subjectivism centers on Protagoras; recall question: “What does this society approve of?”',
+          'Emotivism reports objective facts, while Simple Subjectivism expresses attitudes; recall question: “What do I approve of?”',
+          'Emotivism uses an ideal observer, while Simple Subjectivism uses Egoism; recall question: “What would an ideal observer decide?”'
+        ],
+        answer: 0,
+        explanation: 'Emotivism treats the statement as an emotional expression, not merely a report of the speaker’s personal belief, and its recall question is “What feeling or attitude is expressed?”'
+      },
+
+      // ===================== 5. FEELINGS AND PRACTICAL GUIDELINES FOR MORAL DECISIONS (8) =====================
+      {
+        id: 58,
+        topic: 'guidelines',
+        source: 'Section 5: Guideline 1 – Listen to both your heart and your head',
+        q: 'In the practical guideline "Listen to both your heart and your head," what distinct roles do feelings and reason play?',
+        options: [
+          'Feelings finalize the verdict, while reason hides personal bias',
+          'Feelings may alert you to concerns, while reason helps assess what is fair and justified',
+          'Feelings provide logical syllogisms, while reason provides instinctive responses',
+          'Feelings determine cultural approval, while reason replaces faith'
+        ],
+        answer: 1,
+        explanation: 'Listen to both your heart and your head: feelings may alert you to concerns, while reason helps assess what is fair and justified.'
+      },
+      {
+        id: 59,
+        topic: 'guidelines',
+        source: 'Section 5: Guideline 2 – Watch your language',
+        q: 'Why does the practical guideline advise you to "Watch your language" in moral decisions?',
+        options: [
+          'Because using formal vocabulary guarantees social approval',
+          'Because you should be careful about how you frame and describe a moral situation—the words used can influence how the problem is understood',
+          'Because moral statements have no meaning unless spoken aloud',
+          'Because polite language eliminates the need to verify facts'
+        ],
+        answer: 1,
+        explanation: 'Watch your language: be careful about how you frame and describe a moral situation. The words used can influence how the problem is understood.'
+      },
+      {
+        id: 60,
+        topic: 'guidelines',
+        source: 'Section 5: Guideline 3 – Be modest about your virtue',
+        q: 'What does the guideline "Be modest about your virtue" warn you to avoid?',
+        options: [
+          'Avoiding accountability when others transgress',
+          'Assuming that you are automatically morally superior or incapable of making mistakes',
+          'Verifying rumors and incomplete observations',
+          'Learning from past ethical errors'
+        ],
+        answer: 1,
+        explanation: 'Be modest about your virtue: avoid assuming that you are automatically morally superior or incapable of making mistakes.'
+      },
+      {
+        id: 61,
+        topic: 'guidelines',
+        source: 'Section 5: Guideline 4 – Take special care in dimly lit places',
+        q: 'What does "Take special care in dimly lit places" mean in the context of practical moral guidelines?',
+        options: [
+          'Avoid walking outdoors at night when making decisions',
+          'Be cautious in ambiguous or morally murky situations where the facts or right course of action are not clear',
+          'Always ignore misconduct when you do not have full lighting',
+          'Rely purely on intuition whenever facts are missing'
+        ],
+        answer: 1,
+        explanation: 'Take special care in dimly lit places means to be cautious in ambiguous or morally murky situations where the facts or right course of action are not clear.'
+      },
+      {
+        id: 62,
+        topic: 'guidelines',
+        source: 'Section 5: Guideline 5 – Understand why others transgress',
+        q: 'According to "Understand why others transgress," why should you try to understand why people do wrong?',
+        options: [
+          'So you can excuse harmful behavior and remove all accountability',
+          'So you can respond with empathy and wisdom, without automatically excusing harmful behavior or removing accountability',
+          'So you can prove that moral standards do not exist',
+          'So you can treat close friends more leniently than strangers'
+        ],
+        answer: 1,
+        explanation: 'Understand why others transgress: try to understand why people do wrong so that you can respond with empathy and wisdom, without automatically excusing harmful behavior or removing accountability.'
+      },
+      {
+        id: 63,
+        topic: 'guidelines',
+        source: 'Section 5: Guideline 6 – Do not give up on yourself',
+        q: 'What attitude is encouraged by the guideline "Do not give up on yourself"?',
+        options: [
+          'Assume you are incapable of making mistakes',
+          'Continue trying to make better moral choices and learn from mistakes',
+          'Accept problems uncritically as they are first presented',
+          'Let personal desires dictate every future decision'
+        ],
+        answer: 1,
+        explanation: 'Do not give up on yourself: continue trying to make better moral choices and learn from mistakes.'
+      },
+      {
+        id: 64,
+        topic: 'guidelines',
+        source: 'Section 5: Guideline 7 – Examine framing & facts',
+        q: 'How should you respond when an ethical problem is first presented to you?',
+        options: [
+          'Accept the problem uncritically as it is first presented',
+          'Do not accept a problem uncritically as it is first presented; examine its framing and determine the relevant facts',
+          'React immediately using your strongest initial feeling',
+          'Dismiss the problem unless everyone in society agrees on it'
+        ],
+        answer: 1,
+        explanation: 'The final guideline states: "Do not accept a problem uncritically as it is first presented; examine its framing and determine the relevant facts."'
+      },
+      {
+        id: 65,
+        topic: 'guidelines',
+        source: 'Section 5: Practical Guidelines (Applied)',
+        q: 'A colleague labels a serious financial error as "just a harmless shortcut." Which two practical guidelines directly address questioning that label and checking the evidence?',
+        options: [
+          'Watch your language & Do not accept a problem uncritically as it is first presented',
+          'Be modest about your virtue & Do not give up on yourself',
+          'Understand why others transgress & Listen to your heart only',
+          'Moral Relativism & Emotivism'
+        ],
+        answer: 0,
+        explanation: 'Watching your language (how words frame a moral situation) and not accepting a problem uncritically as first presented (examining its framing and determining relevant facts) directly address biased framing.'
+      },
+
+      // ===================== 6. REASON AND FAITH IN THEOLOGY (6) =====================
+      {
+        id: 66,
+        topic: 'theology',
+        source: 'Section 6: Reason and Faith in Theology',
+        q: 'In theology, how can reason be used?',
+        options: [
+          'To replace all religious beliefs with secular law',
+          'To discover or explain faith-based truths',
+          'To prove that faith is unnecessary',
+          'To eliminate every supernatural truth'
+        ],
+        answer: 1,
+        explanation: 'In theology, reason can be used to discover or explain faith-based truths.'
+      },
+      {
+        id: 67,
+        topic: 'theology',
+        source: 'Section 6: Reason and Faith in Theology',
+        q: 'Which religious tradition is noted in the reviewer as generally giving reason a wider role while keeping faith essential?',
+        options: [
+          'Ancient Greek Egoism',
+          'Modern Christianity, particularly Protestantism',
+          'Ethical Noncognitivism',
+          'Strict Cultural Relativism'
+        ],
+        answer: 1,
+        explanation: 'Modern Christianity, particularly Protestantism, generally gives reason a wider role while keeping faith essential.'
+      },
+      {
+        id: 68,
+        topic: 'theology',
+        source: 'Section 6: Reason and Faith in Theology',
+        q: 'How does the reviewer characterize the relationship between reason and faith?',
+        options: [
+          'They are necessarily complete enemies that can never work together',
+          'Reason and faith are not necessarily complete enemies; reason contributes to understanding, but it cannot fully explain every supernatural truth',
+          'Reason completely explains every supernatural truth without help from faith',
+          'Faith forbids the use of logic or understanding'
+        ],
+        answer: 1,
+        explanation: 'Reason and faith are not necessarily complete enemies; reason contributes to understanding, but it cannot fully explain every supernatural truth.'
+      },
+      {
+        id: 69,
+        topic: 'theology',
+        source: 'Section 6: Reason and Faith in Theology',
+        q: 'Why does faith remain essential in theology according to the reviewer?',
+        options: [
+          'Because reason is always biased toward personal desires',
+          'Because reason has limits in explaining supernatural truths',
+          'Because Protestantism rejects the use of reason',
+          'Because theology ignores acquired knowledge'
+        ],
+        answer: 1,
+        explanation: 'Faith remains essential because reason has limits in explaining supernatural truths.'
+      },
+      {
+        id: 70,
+        topic: 'theology',
+        source: 'Section 6: Reason and Faith in Theology (Page 5 top)',
+        q: 'How should reason NOT be understood in relation to religion and faith?',
+        options: [
+          'As a tool that contributes to understanding',
+          'As a tool for discovering or explaining faith-based truths',
+          'As a tool for replacing all religious beliefs or proving that faith is unnecessary',
+          'As compatible with Modern Christianity and Protestantism'
+        ],
+        answer: 2,
+        explanation: 'The reviewer states: "Reason should not be understood as a tool for replacing all religious beliefs or proving that faith is unnecessary."'
+      },
+      {
+        id: 71,
+        topic: 'theology',
+        source: 'Section 6: Reason and Faith in Theology (Synthesis)',
+        q: 'Which statement is completely TRUE according to Section 6 (Reason and Faith in Theology)?',
+        options: [
+          'Reason can fully explain every supernatural truth if enough syllogisms are used',
+          'Reason and faith are necessarily complete enemies',
+          'Reason contributes to understanding and can explain faith-based truths, yet faith remains essential because of reason’s limits',
+          'Modern Christianity removes faith in favor of pure reason'
+        ],
+        answer: 2,
+        explanation: 'Section 6 emphasizes that reason contributes to understanding and discovers/explains faith-based truths, while faith remains essential because reason has limits in explaining supernatural truths.'
+      },
+
+      // ===================== 7. SCENARIO PRACTICE & IMPORTANT DISTINCTIONS (9) =====================
+      {
+        id: 72,
+        topic: 'scenarios_distinctions',
+        source: 'Scenario Practice #1',
+        q: 'Scenario: A student leader gives a close friend a high peer-evaluation score even though the friend did no work. What is the exact ethical issue?',
+        options: [
+          'Impartiality is violated because favoritism replaces fair evaluation',
+          'Good Will is demonstrated because loyalty maintains peace',
+          'Moral Relativism is upheld because friends form their own culture',
+          'Free will is lost because the leader followed strict rules'
+        ],
+        answer: 0,
+        explanation: 'Scenario Practice #1 Answer focus: Impartiality is violated because favoritism replaces fair evaluation.'
+      },
+      {
+        id: 73,
+        topic: 'scenarios_distinctions',
+        source: 'Scenario Practice #2',
+        q: 'Scenario: A teacher gives two essays of equal quality the same grade, regardless of who wrote them. Which ethical concept does this illustrate?',
+        options: [
+          'Emotivism',
+          'Impartiality',
+          'Individualist Subjectivism',
+          'Reward-seeking'
+        ],
+        answer: 1,
+        explanation: 'Scenario Practice #2 Answer focus: Impartiality.'
+      },
+      {
+        id: 74,
+        topic: 'scenarios_distinctions',
+        source: 'Scenario Practice #3',
+        q: 'Scenario: A person returns a wallet containing money because keeping another person’s property is dishonest. What is the reviewer’s answer focus?',
+        options: [
+          'Simple Subjectivism based on personal preference',
+          'Reason-guided moral decision; Good Will if the action is chosen because it is right',
+          'Moral Relativism based on cultural approval',
+          'Monitor and modify after an impulsive reaction'
+        ],
+        answer: 1,
+        explanation: 'Scenario Practice #3 Answer focus: Reason-guided moral decision; Good Will if the action is chosen because it is right.'
+      },
+      {
+        id: 75,
+        topic: 'scenarios_distinctions',
+        source: 'Scenario Practice #4',
+        q: 'Scenario: A person says cheating is wrong because they personally disapprove of it. Which theory is illustrated?',
+        options: [
+          'Individualist Subjectivism',
+          'Simple Subjectivism',
+          'Ideal Observer Theory',
+          'Moral Relativism'
+        ],
+        answer: 1,
+        explanation: 'Scenario Practice #4 Answer focus: Simple Subjectivism (focuses on personal approval/disapproval).'
+      },
+      {
+        id: 76,
+        topic: 'scenarios_distinctions',
+        source: 'Scenario Practice #5',
+        q: 'Scenario: A student says skipping class is acceptable because they personally believe it is fine. Which theory is illustrated?',
+        options: [
+          'Simple Subjectivism',
+          'Individualist Subjectivism',
+          'Emotivism',
+          'Impartiality'
+        ],
+        answer: 1,
+        explanation: 'Scenario Practice #5 Answer focus: Individualist Subjectivism (focuses on the individual’s personal moral belief/truth).'
+      },
+      {
+        id: 77,
+        topic: 'scenarios_distinctions',
+        source: 'Section 8: Important Distinctions (Reason vs. emotion & Reason vs. impartiality)',
+        q: 'Which statement accurately summarizes the distinctions between Reason, Emotion, and Impartiality in Section 8?',
+        options: [
+          'Reason uses logic and knowledge (supporting logical judgment); emotion is an instinctive response that can be biased; impartiality ensures judgment is free from favoritism',
+          'Reason is an instinctive response; emotion ensures judgment is free from favoritism; impartiality uses logic and knowledge',
+          'Reason and emotion are identical, while impartiality only applies to legal judges',
+          'Reason focuses on cultural approval, while impartiality focuses on personal desires'
+        ],
+        answer: 0,
+        explanation: 'Section 8 states: Reason uses logic and knowledge (supports logical judgment); emotion is an instinctive response that can be biased; impartiality ensures judgment is free from favoritism.'
+      },
+      {
+        id: 78,
+        topic: 'scenarios_distinctions',
+        source: 'Section 8: Important Distinctions (Subjectivism & Moral Relativism)',
+        q: 'How does Section 8 distinguish Simple Subjectivism, Individualist Subjectivism, and Moral Relativism?',
+        options: [
+          'Simple Subjectivism focuses on approval/disapproval; Individualist Subjectivism focuses on the individual’s personal moral truth (centered on the individual); Moral Relativism centers on society or culture',
+          'Simple Subjectivism centers on society or culture; Individualist Subjectivism focuses on an ideal observer; Moral Relativism focuses on approval/disapproval',
+          'Simple Subjectivism and Individualist Subjectivism both center on society or culture',
+          'Individualist Subjectivism expresses noncognitive emotion, while Moral Relativism aligns with Egoism'
+        ],
+        answer: 0,
+        explanation: 'Section 8: Simple Subjectivism focuses on approval/disapproval; Individualist Subjectivism focuses on the individual’s personal moral truth (the former centers on the individual, while Moral Relativism centers on society or culture).'
+      },
+      {
+        id: 79,
+        topic: 'scenarios_distinctions',
+        source: 'Section 8: Important Distinctions (Emotivism & Ideal Observer Theory)',
+        q: 'Which pair of distinctions from Section 8 is stated accurately?',
+        options: [
+          'Simple Subjectivism reports personal approval/disapproval vs. Emotivism expresses an attitude or emotion; Moral Relativism looks to cultural approval vs. Ideal Observer Theory looks to a hypothetical rational, imaginative, informed observer',
+          'Simple Subjectivism expresses an emotion vs. Emotivism reports personal belief; Moral Relativism looks to an ideal observer vs. Ideal Observer Theory looks to cultural approval',
+          'Emotivism looks to cultural approval vs. Ideal Observer Theory looks to Egoism',
+          'Simple Subjectivism and Ideal Observer Theory are both forms of ethical noncognitivism'
+        ],
+        answer: 0,
+        explanation: 'Section 8: Simple Subjectivism reports personal approval/disapproval while Emotivism expresses an attitude or emotion; Moral Relativism looks to cultural approval while Ideal Observer Theory looks to a hypothetical rational, imaginative, informed observer.'
+      },
+      {
+        id: 80,
+        topic: 'scenarios_distinctions',
+        source: 'Section 8: Important Distinctions (Good Will vs. reward-seeking & Choose vs. Monitor and modify)',
+        q: 'Which statement correctly contrasts (1) Good Will vs. reward-seeking and (2) Choose vs. Monitor and modify?',
+        options: [
+          'Good Will does what is right for social approval; Choose adjusts the plan when new facts appear',
+          'Good Will does what is right because it is right, not merely for reward or social approval; Choose carries out the selected action, while Monitor and modify evaluates the result and adjusts when needed',
+          'Good Will is identical to reward-seeking; Monitor and modify carries out the selected action before evaluating consequences',
+          'Choose pauses before acting; Monitor and modify ignores the outcome once a decision is made'
+        ],
+        answer: 1,
+        explanation: 'Section 8: Good Will does what is right because it is right, not merely for reward or social approval. Choose carries out the selected action; Monitor and modify evaluates the result and adjusts when needed.'
+      }
+    ];
+
+    // =========================================================================
+    // COMPLETE STUDY NOTES DATA (EVERY DETAIL FROM THE 6-PAGE PDF)
+    // =========================================================================
+    const STUDY_SECTIONS = [
+      {
+        title: '1. The 7-Step Moral Reasoning Model',
+        badge: 'Lesson 1',
+        intro: 'Provides an organized way to respond to ethical problems instead of reacting immediately or allowing emotions and personal relationships to control the decision.',
+        items: [
+          { label: '1. Stop and think', text: 'Pause before acting. This first step helps prevent impulsive, emotion-driven reactions.' },
+          { label: '2. Clarify goals', text: 'Identify what you are trying to protect or achieve. Examples include fairness, honesty, safety, financial integrity, and trust.' },
+          { label: '3. Determine facts', text: 'Check what actually happened. Verify information rather than relying on rumors, assumptions, or incomplete observations.' },
+          { label: '4. Develop options', text: 'Think of possible actions. For example, ignore the misconduct, speak privately to the person, or report it through the proper channel.' },
+          { label: '5. Consider consequences', text: 'Examine the likely results of each option. Consider who may be helped or harmed and whether fairness or dishonesty will be encouraged.' },
+          { label: '6. Choose', text: 'Commit to and carry out the best course of action after evaluating the facts, goals, options, and consequences.' },
+          { label: '7. Monitor and modify', text: 'Observe what happens after acting. If the action does not solve the problem or new facts appear, make appropriate adjustments.' },
+          { label: 'Sequence to memorize', text: 'Stop and think → Clarify goals → Determine facts → Develop options → Consider consequences → Choose → Monitor and modify.' }
+        ]
+      },
+      {
+        title: '2. Reason, Emotion, and Impartiality',
+        badge: 'Lesson 2',
+        intro: 'Reason and impartiality are minimum requirements for morality because they support clear, logical, and unbiased judgments.',
+        items: [
+          { label: 'Reason', text: 'The human faculty or ability to think, understand, and form judgments through logic. In philosophy, connected with drawing logical syllogisms and reaching conclusions from acquired knowledge. Not the same as sensation, desire, or an automatic emotional reaction. Serves as a logical guide: helps govern emotions and directs Good Will.' },
+          { label: 'Emotion', text: 'An instinctive response that may be influenced by past experiences. Feelings can help inform moral decisions, but should not be the only basis for judgment. Feelings may be biased toward personal desires; therefore, examine them through reason. Listen to both your heart and your head.' },
+          { label: 'Impartiality', text: 'Objectivity and fairness without favoritism. Treat people according to relevant facts and standards, not according to friendship, family ties, popularity, political support, or personal preference.' },
+          { label: 'Situational clues', text: 'Giving equal-quality work the same grade, even when one student is a favorite, demonstrates impartiality. A judge withdrawing from a case involving a relative avoids a conflict of interest and upholds impartiality.' }
+        ]
+      },
+      {
+        title: '3. Good Will, Free Will, and Moral Action',
+        badge: 'Lesson 3',
+        intro: 'Remember: Good Will focuses on the moral intention to do what is right; free will concerns the ability to make choices.',
+        items: [
+          { label: 'Good Will', text: 'Choosing what is right because it is right, guided by reason. Not simply doing good to receive a reward, gain approval, avoid criticism, or maintain peace.' },
+          { label: 'Good Will examples', text: 'A cashier returning money mistakenly paid in excess because keeping money that is not theirs is wrong demonstrates Good Will. A person returning a found wallet rather than keeping the money because dishonesty is wrong demonstrates a moral decision guided by reason.' },
+          { label: 'Free Will & Human Dignity', text: 'Loss of free will = loss of one’s human dignity. Free will is relevant to moral responsibility because ethical action involves making choices.' }
+        ]
+      },
+      {
+        title: '4. Meta-Ethics: Subjectivism and Other Theories',
+        badge: 'Lesson 4',
+        intro: 'Meta-ethics examines the nature and meaning of moral judgments. Ethical Subjectivism examines how moral judgments depend on personal beliefs and feelings rather than functioning like a normative theory prescribing strict rules, legal penalties, or a list of virtues.',
+        items: [
+          { label: 'Simple Subjectivism', text: 'A moral statement expresses the speaker’s personal approval or disapproval. Memory cue: “What do I approve or disapprove of?”' },
+          { label: 'Individualist Subjectivism', text: 'The individual’s own belief or personal judgment determines what is morally true for that individual. Memory cue: “What do I personally believe is morally true?” Associated with Protagoras and aligns with Egoism. Social challenge: can make agreement on ethical standards difficult.' },
+          { label: 'Moral Relativism', text: 'An action is considered morally right when approved by a particular society or culture. Moral standards may vary from one culture to another.' },
+          { label: 'Ideal Observer Theory', text: 'Moral rightness is determined by what a hypothetical rational and unbiased observer would decide (rational, imaginative, and informed). Memory cue: “What would a rational, fully informed and unbiased observer decide?”' },
+          { label: 'Emotivism', text: 'Belongs to ethical noncognitivism. Moral statements express emotions or attitudes rather than report objective, verifiable facts. Saying “Stealing is wrong” expresses disapproval of stealing. Differs from Simple Subjectivism: treats the statement as an emotional expression, not merely a report of the speaker’s personal belief.' }
+        ],
+        table: {
+          title: 'Quick Comparison Table',
+          headers: ['Theory', 'Main Basis', 'Recall Question'],
+          rows: [
+            ['Simple Subjectivism', 'Personal approval or disapproval', 'What do I approve of?'],
+            ['Individualist Subjectivism', 'The individual’s personal moral belief', 'What do I personally believe is true?'],
+            ['Moral Relativism', 'Approval of a society or culture', 'What does this society approve of?'],
+            ['Ideal Observer Theory', 'A rational, imaginative, informed observer', 'What would an ideal observer decide?'],
+            ['Emotivism', 'Expression of emotion or attitude', 'What feeling or attitude is expressed?']
+          ]
+        }
+      },
+      {
+        title: '5. Feelings and Practical Guidelines for Moral Decisions',
+        badge: 'Lesson 5',
+        intro: 'Seven practical habits for navigating real-world ethical situations thoughtfully.',
+        items: [
+          { label: 'Listen to both your heart and your head', text: 'Feelings may alert you to concerns, while reason helps assess what is fair and justified.' },
+          { label: 'Watch your language', text: 'Be careful about how you frame and describe a moral situation. The words used can influence how the problem is understood.' },
+          { label: 'Be modest about your virtue', text: 'Avoid assuming that you are automatically morally superior or incapable of making mistakes.' },
+          { label: 'Take special care in dimly lit places', text: 'Be cautious in ambiguous or morally murky situations where the facts or right course of action are not clear.' },
+          { label: 'Understand why others transgress', text: 'Try to understand why people do wrong so you can respond with empathy and wisdom, without automatically excusing harmful behavior or removing accountability.' },
+          { label: 'Do not give up on yourself', text: 'Continue trying to make better moral choices and learn from mistakes.' },
+          { label: 'Examine framing & facts', text: 'Do not accept a problem uncritically as it is first presented; examine its framing and determine the relevant facts.' }
+        ]
+      },
+      {
+        title: '6. Reason and Faith in Theology',
+        badge: 'Lesson 6',
+        intro: 'How reason and faith complement one another in theological understanding.',
+        items: [
+          { label: 'Role of reason in theology', text: 'Reason can be used to discover or explain faith-based truths.' },
+          { label: 'Modern Christianity & Protestantism', text: 'Modern Christianity, particularly Protestantism, generally gives reason a wider role while keeping faith essential.' },
+          { label: 'Not complete enemies', text: 'Reason and faith are not necessarily complete enemies; reason contributes to understanding, but it cannot fully explain every supernatural truth.' },
+          { label: 'Limits of reason', text: 'Faith remains essential because reason has limits in explaining supernatural truths. Reason should not be understood as a tool for replacing all religious beliefs or proving that faith is unnecessary.' }
+        ]
+      },
+      {
+        title: '7. Scenario Practice & 8. Important Distinctions',
+        badge: 'Review Tables',
+        intro: 'High-yield exam scenarios and side-by-side contrasts from Pages 5–6.',
+        items: [
+          { label: 'Scenario 1', text: 'Student leader gives a close friend a high peer-evaluation score despite no work → Impartiality is violated because favoritism replaces fair evaluation.' },
+          { label: 'Scenario 2', text: 'Teacher gives two essays of equal quality the same grade regardless of who wrote them → Impartiality.' },
+          { label: 'Scenario 3', text: 'Person returns a wallet containing money because keeping another person’s property is dishonest → Reason-guided moral decision; Good Will if chosen because it is right.' },
+          { label: 'Scenario 4', text: 'Person says cheating is wrong because they personally disapprove of it → Simple Subjectivism.' },
+          { label: 'Scenario 5', text: 'Student says skipping class is acceptable because they personally believe it is fine → Individualist Subjectivism.' }
+        ],
+        table: {
+          title: '8. Important Distinctions',
+          headers: ['Distinction', 'What to Remember'],
+          rows: [
+            ['Reason vs. emotion', 'Reason uses logic and knowledge; emotion is an instinctive response that can be biased.'],
+            ['Reason vs. impartiality', 'Reason supports logical judgment; impartiality ensures judgment is free from favoritism.'],
+            ['Simple vs. Individualist Subjectivism', 'Simple Subjectivism focuses on approval/disapproval; Individualist Subjectivism focuses on the individual’s personal moral truth.'],
+            ['Individualist Subjectivism vs. Moral Relativism', 'The former centers on the individual; the latter centers on society or culture.'],
+            ['Simple Subjectivism vs. Emotivism', 'Simple Subjectivism reports personal approval/disapproval; Emotivism expresses an attitude or emotion.'],
+            ['Moral Relativism vs. Ideal Observer Theory', 'Moral Relativism looks to cultural approval; Ideal Observer Theory looks to a hypothetical rational, imaginative, informed observer.'],
+            ['Good Will vs. reward-seeking', 'Good Will does what is right because it is right, not merely for reward or social approval.'],
+            ['Choose vs. Monitor and modify', 'Choose carries out the selected action; Monitor and modify evaluates the result and adjusts when needed.']
+          ]
+        }
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'ged107_ethics_reviewer_v1';
+
+    let state = {
+      activeTab: 'quiz',        // 'quiz' | 'notes' | 'stats'
+      topicFilter: 'all',
+      mode: 'practice',         // 'practice' | 'exam'
+      examSubmitted: false,
+      examSeconds: 0,
+      currentIndex: 0,
+      order: QUESTIONS.map(q => q.id),
+      optionOrders: {},         // { [qId]: [0,1,2,3] }
+      answers: {},              // { [qId]: originalOptionIndex }
+      flagged: {}               // { [qId]: true }
+    };
+
+    let timerInterval = null;
+    let toastTimeout = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.answers = parsed.answers || {};
+            state.flagged = parsed.flagged || {};
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          flagged: state.flagged
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function initOptionOrders(shuffle = false) {
+      QUESTIONS.forEach(q => {
+        const arr = [0, 1, 2, 3];
+        if (shuffle) {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+        }
+        state.optionOrders[q.id] = arr;
+      });
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS.find(q => q.id === id);
+    }
+
+    function getTopicName(topicId) {
+      const t = TOPICS.find(x => x.id === topicId);
+      return t ? t.name : 'Ethics';
+    }
+
+    function getFilteredQuestionIds() {
+      return state.order.filter(id => {
+        const q = getQuestionById(id);
+        if (!q) return false;
+        if (state.topicFilter === 'all') return true;
+        if (state.topicFilter === 'missed') {
+          return state.answers[id] !== undefined && state.answers[id] !== q.answer;
+        }
+        if (state.topicFilter === 'flagged') {
+          return Boolean(state.flagged[id]);
+        }
+        return q.topic === state.topicFilter;
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startExamTimer() {
+      stopExamTimer();
+      timerInterval = setInterval(() => {
+        if (state.mode === 'exam' && !state.examSubmitted) {
+          state.examSeconds += 1;
+          document.getElementById('exam-timer-badge').textContent = formatTime(state.examSeconds);
+        }
+      }, 1000);
+    }
+
+    function stopExamTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // RENDERING: TABS
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['quiz', 'notes', 'stats'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
+          btn.classList.add('text-slate-600');
+        }
+      });
+      if (tab === 'stats') renderStats();
+      if (tab === 'quiz') renderQuiz();
+    }
+
+    // =========================================================================
+    // RENDERING: QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      const ids = getFilteredQuestionIds();
+      const emptyEl = document.getElementById('empty-quiz-state');
+      const workspaceEl = document.getElementById('quiz-workspace');
+      const examBanner = document.getElementById('exam-result-banner');
+
+      // Mode buttons
+      const pBtn = document.getElementById('mode-practice');
+      const eBtn = document.getElementById('mode-exam');
+      const timerBadge = document.getElementById('exam-timer-badge');
+      const submitBtn = document.getElementById('btn-submit-exam');
+
+      if (state.mode === 'practice') {
+        pBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition';
+        eBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        timerBadge.classList.add('hidden');
+        submitBtn.classList.add('hidden');
+        examBanner.classList.add('hidden');
+      } else {
+        eBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm transition';
+        pBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        timerBadge.classList.remove('hidden');
+        timerBadge.textContent = formatTime(state.examSeconds);
+        if (!state.examSubmitted && ids.length > 0) {
+          submitBtn.classList.remove('hidden');
+          examBanner.classList.add('hidden');
+        } else {
+          submitBtn.classList.add('hidden');
+        }
+      }
+
+      if (ids.length === 0) {
+        emptyEl.classList.remove('hidden');
+        workspaceEl.classList.add('hidden');
+        document.getElementById('stat-current').textContent = '0';
+        document.getElementById('stat-total').textContent = '0';
+        document.getElementById('progress-bar').style.width = '0%';
+        const titleEl = document.getElementById('empty-title');
+        const descEl = document.getElementById('empty-desc');
+        if (state.topicFilter === 'missed') {
+          titleEl.textContent = 'No missed questions!';
+          descEl.textContent = 'You have not missed any items yet (or you already corrected them).';
+        } else if (state.topicFilter === 'flagged') {
+          titleEl.textContent = 'No flagged items yet';
+          descEl.textContent = 'Click the Flag button (or press F) on any question to bookmark it for focused review.';
+        } else {
+          titleEl.textContent = 'No items in this filter';
+          descEl.textContent = 'Switch back to All Lessons to continue practicing.';
+        }
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      workspaceEl.classList.remove('hidden');
+
+      if (state.currentIndex >= ids.length) state.currentIndex = ids.length - 1;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      const qId = ids[state.currentIndex];
+      const q = getQuestionById(qId);
+      const userAns = state.answers[qId];
+      const isAnswered = userAns !== undefined;
+      const revealFeedback = state.mode === 'practice' ? isAnswered : state.examSubmitted;
+
+      // Update live stats for current filter
+      let answeredCount = 0;
+      let correctCount = 0;
+      let flaggedCount = 0;
+      ids.forEach(id => {
+        const item = getQuestionById(id);
+        if (state.answers[id] !== undefined) {
+          answeredCount++;
+          if (state.answers[id] === item.answer) correctCount++;
+        }
+        if (state.flagged[id]) flaggedCount++;
+      });
+
+      document.getElementById('stat-current').textContent = String(state.currentIndex + 1);
+      document.getElementById('stat-total').textContent = String(ids.length);
+      document.getElementById('stat-answered').textContent = String(answeredCount);
+      document.getElementById('stat-flagged').textContent = String(flaggedCount);
+
+      const scoreWrap = document.getElementById('stat-score-wrap');
+      if (state.mode === 'exam' && !state.examSubmitted) {
+        scoreWrap.classList.add('hidden');
+      } else {
+        scoreWrap.classList.remove('hidden');
+        document.getElementById('stat-score').textContent = String(correctCount);
+        const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+        document.getElementById('stat-pct').textContent = `${pct}%`;
+      }
+
+      const progressPct = Math.round((answeredCount / ids.length) * 100);
+      document.getElementById('progress-bar').style.width = `${progressPct}%`;
+
+      // Exam result banner if submitted
+      if (state.mode === 'exam' && state.examSubmitted) {
+        examBanner.classList.remove('hidden');
+        const examPct = Math.round((correctCount / ids.length) * 100);
+        document.getElementById('exam-result-headline').textContent = `${correctCount} / ${ids.length} (${examPct}%)`;
+        const missedInSet = ids.length - correctCount;
+        document.getElementById('exam-result-sub').textContent =
+          missedInSet === 0
+            ? `Perfect score in ${formatTime(state.examSeconds)}! You mastered every item in this set.`
+            : `Completed in ${formatTime(state.examSeconds)}. ${missedInSet} item${missedInSet === 1 ? '' : 's'} to review.`;
+      }
+
+      // Question header
+      document.getElementById('q-topic-badge').textContent = getTopicName(q.topic);
+      document.getElementById('q-number-badge').textContent = `Item ${state.currentIndex + 1} of ${ids.length}`;
+      document.getElementById('q-text').textContent = q.q;
+
+      // Flag button state
+      const flagBtn = document.getElementById('btn-flag');
+      const flagLabel = document.getElementById('btn-flag-label');
+      if (state.flagged[qId]) {
+        flagBtn.className = 'px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs font-semibold text-amber-800 flex items-center gap-1.5 transition';
+        flagLabel.textContent = 'Flagged';
+      } else {
+        flagBtn.className = 'px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 flex items-center gap-1.5 transition';
+        flagLabel.textContent = 'Flag';
+      }
+
+      // Render options
+      const optContainer = document.getElementById('options-container');
+      optContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const optOrder = state.optionOrders[qId] || [0, 1, 2, 3];
+
+      optOrder.forEach((origIdx, displayIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSelected = userAns === origIdx;
+        const isCorrectOption = origIdx === q.answer;
+
+        let cardStyle = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-800';
+        let badgeStyle = 'bg-slate-100 text-slate-600 border-slate-200';
+        let statusIcon = '';
+
+        if (revealFeedback) {
+          if (isCorrectOption) {
+            cardStyle = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 ring-1 ring-emerald-500/30';
+            badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+            statusIcon = '<span class="ml-auto text-emerald-600 shrink-0 font-bold text-xs">Correct</span>';
+          } else if (isSelected && !isCorrectOption) {
+            cardStyle = 'border-rose-400 bg-rose-50/80 text-rose-950';
+            badgeStyle = 'bg-rose-600 text-white border-rose-600';
+            statusIcon = '<span class="ml-auto text-rose-600 shrink-0 font-bold text-xs">Your pick</span>';
+          } else {
+            cardStyle = 'border-slate-200 bg-slate-50/60 text-slate-500';
+            badgeStyle = 'bg-slate-100 text-slate-400 border-slate-200';
+          }
+        } else if (isSelected) {
+          cardStyle = 'border-indigo-600 bg-indigo-50/70 text-indigo-950 ring-1 ring-indigo-600/30';
+          badgeStyle = 'bg-indigo-600 text-white border-indigo-600';
+        }
+
+        btn.className = `option-card w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 ${cardStyle}`;
+        btn.disabled = state.mode === 'exam' && state.examSubmitted;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">
+            ${letters[displayIdx]}
+          </span>
+          <span class="text-sm sm:text-[15px] leading-snug font-medium flex-1">${escapeHtml(q.options[origIdx])}</span>
+          ${statusIcon}
+        `;
+        btn.addEventListener('click', () => selectOption(qId, origIdx));
+        optContainer.appendChild(btn);
+      });
+
+      // Explanation box
+      const expBox = document.getElementById('explanation-box');
+      if (revealFeedback) {
+        expBox.classList.remove('hidden');
+        const expStatus = document.getElementById('explanation-status');
+        const expIcon = document.getElementById('explanation-icon');
+        const expText = document.getElementById('explanation-text');
+        const expSource = document.getElementById('explanation-source');
+
+        const gotRight = userAns === q.answer;
+        if (gotRight) {
+          expBox.className = 'mt-5 p-4 rounded-xl border border-emerald-200 bg-emerald-50/70 text-sm leading-relaxed';
+          expStatus.textContent = 'Correct!';
+          expStatus.className = 'font-bold text-emerald-800';
+          expIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>';
+        } else {
+          expBox.className = 'mt-5 p-4 rounded-xl border border-rose-200 bg-rose-50/70 text-sm leading-relaxed';
+          expStatus.textContent = userAns === undefined ? 'Unanswered' : 'Not quite — review the exact detail:';
+          expStatus.className = 'font-bold text-rose-800';
+          expIcon.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600"></i>';
+        }
+        expText.textContent = q.explanation;
+        expSource.textContent = `Reference: ${q.source}`;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Prev / Next buttons
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      document.getElementById('btn-next').disabled = state.currentIndex === ids.length - 1;
+      document.getElementById('btn-next-label').textContent =
+        state.currentIndex === ids.length - 1 ? 'End of Set' : 'Next';
+
+      // Navigator Grid
+      renderNavigator(ids);
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderNavigator(ids) {
+      const grid = document.getElementById('navigator-grid');
+      grid.innerHTML = '';
+      document.getElementById('nav-count-label').textContent = `${ids.length} item${ids.length === 1 ? '' : 's'}`;
+
+      ids.forEach((id, idx) => {
+        const q = getQuestionById(id);
+        const ans = state.answers[id];
+        const isCurrent = idx === state.currentIndex;
+        const isFlagged = Boolean(state.flagged[id]);
+        const reveal = state.mode === 'practice' ? ans !== undefined : state.examSubmitted;
+
+        let cls = 'bg-slate-100 text-slate-600 hover:bg-slate-200 border-transparent';
+        if (reveal && ans !== undefined) {
+          cls = ans === q.answer
+            ? 'bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600'
+            : 'bg-rose-500 text-white border-rose-600 hover:bg-rose-600';
+        } else if (ans !== undefined) {
+          cls = 'bg-indigo-100 text-indigo-800 border-indigo-300 hover:bg-indigo-200';
+        }
+
+        if (isCurrent) {
+          cls += ' ring-2 ring-indigo-600 ring-offset-1 font-extrabold';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `nav-dot relative h-8 rounded-lg border text-xs font-semibold flex items-center justify-center ${cls}`;
+        btn.textContent = String(idx + 1);
+        if (isFlagged) {
+          const dot = document.createElement('span');
+          dot.className = 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white';
+          btn.appendChild(dot);
+        }
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderQuiz();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectOption(qId, origIdx) {
+      if (state.mode === 'exam' && state.examSubmitted) return;
+      state.answers[qId] = origIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // RENDERING: STUDY NOTES
+    // =========================================================================
+    function renderNotes(query = '') {
+      const container = document.getElementById('notes-container');
+      const qLower = query.trim().toLowerCase();
+      container.innerHTML = '';
+
+      let matchCount = 0;
+
+      STUDY_SECTIONS.forEach(sec => {
+        const filteredItems = sec.items.filter(item => {
+          if (!qLower) return true;
+          return (
+            sec.title.toLowerCase().includes(qLower) ||
+            sec.intro.toLowerCase().includes(qLower) ||
+            item.label.toLowerCase().includes(qLower) ||
+            item.text.toLowerCase().includes(qLower)
+          );
+        });
+
+        const tableMatches = sec.table && (!qLower ||
+          sec.table.title.toLowerCase().includes(qLower) ||
+          sec.table.rows.some(r => r.some(c => c.toLowerCase().includes(qLower)))
+        );
+
+        if (filteredItems.length === 0 && !tableMatches) return;
+        matchCount++;
+
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4';
+
+        let html = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(sec.title)}</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">${escapeHtml(sec.badge)}</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(sec.intro)}</p>
+        `;
+
+        if (filteredItems.length > 0) {
+          html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">';
+          filteredItems.forEach(item => {
+            html += `
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <p class="text-xs font-bold uppercase tracking-wide text-indigo-700 mb-1">${escapeHtml(item.label)}</p>
+                <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(item.text)}</p>
+              </div>
+            `;
+          });
+          html += '</div>';
+        }
+
+        if (tableMatches && sec.table) {
+          html += `
+            <div class="pt-2">
+              <h4 class="text-sm font-bold text-slate-800 mb-2">${escapeHtml(sec.table.title)}</h4>
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead class="bg-slate-100 text-slate-700">
+                    <tr>
+                      ${sec.table.headers.map(h => `<th class="px-3.5 py-2.5 font-bold border-b border-slate-200">${escapeHtml(h)}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    ${sec.table.rows.map(row => `
+                      <tr class="hover:bg-slate-50/70">
+                        ${row.map((cell, i) => `<td class="px-3.5 py-2.5 ${i === 0 ? 'font-semibold text-slate-900' : 'text-slate-700'}">${escapeHtml(cell)}</td>`).join('')}
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = html;
+        container.appendChild(card);
+      });
+
+      if (matchCount === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+            No study notes matched "<strong>${escapeHtml(query)}</strong>". Try another keyword like <em>Protagoras</em>, <em>syllogisms</em>, or <em>dimly lit</em>.
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // RENDERING: MASTERY / STATS
+    // =========================================================================
+    function renderStats() {
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+      let totalMissed = 0;
+      let totalFlagged = 0;
+
+      QUESTIONS.forEach(q => {
+        const ans = state.answers[q.id];
+        if (ans !== undefined) {
+          totalAnswered++;
+          if (ans === q.answer) totalCorrect++;
+          else totalMissed++;
+        }
+        if (state.flagged[q.id]) totalFlagged++;
+      });
+
+      const acc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+      const compPct = Math.round((totalAnswered / QUESTIONS.length) * 100);
+
+      document.getElementById('m-accuracy').textContent = `${acc}%`;
+      document.getElementById('m-accuracy-sub').textContent = `${totalCorrect} correct of ${totalAnswered} answered`;
+      document.getElementById('m-completed').textContent = `${totalAnswered} / ${QUESTIONS.length}`;
+      document.getElementById('m-completed-sub').textContent = `${compPct}% of full reviewer`;
+      document.getElementById('m-missed').textContent = String(totalMissed);
+      document.getElementById('m-flagged').textContent = String(totalFlagged);
+
+      const listEl = document.getElementById('mastery-topic-list');
+      listEl.innerHTML = '';
+
+      TOPICS.forEach(t => {
+        const tQs = QUESTIONS.filter(q => q.topic === t.id);
+        let tAns = 0;
+        let tCor = 0;
+        tQs.forEach(q => {
+          if (state.answers[q.id] !== undefined) {
+            tAns++;
+            if (state.answers[q.id] === q.answer) tCor++;
+          }
+        });
+        const pct = tAns > 0 ? Math.round((tCor / tAns) * 100) : 0;
+        const barColor = tAns === 0 ? 'bg-slate-200' : pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-400' : 'bg-rose-500';
+
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/30 transition space-y-2';
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900">${escapeHtml(t.name)}</span>
+            <span class="text-xs font-semibold text-slate-600">${tCor}/${tAns} correct · ${tAns}/${tQs.length} answered (${pct}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${tAns === 0 ? 0 : pct}%"></div>
+          </div>
+        `;
+        row.addEventListener('click', () => {
+          state.topicFilter = t.id;
+          state.currentIndex = 0;
+          document.getElementById('topic-select').value = t.id;
+          switchTab('quiz');
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.getElementById('tab-quiz').addEventListener('click', () => switchTab('quiz'));
+    document.getElementById('tab-notes').addEventListener('click', () => switchTab('notes'));
+    document.getElementById('tab-stats').addEventListener('click', () => switchTab('stats'));
+
+    document.getElementById('topic-select').addEventListener('change', (e) => {
+      state.topicFilter = e.target.value;
+      state.currentIndex = 0;
+      state.examSubmitted = false;
+      renderQuiz();
+    });
+
+    document.getElementById('mode-practice').addEventListener('click', () => {
+      state.mode = 'practice';
+      state.examSubmitted = false;
+      stopExamTimer();
+      renderQuiz();
+      showToast('Practice Mode: instant feedback enabled');
+    });
+
+    document.getElementById('mode-exam').addEventListener('click', () => {
+      state.mode = 'exam';
+      state.examSubmitted = false;
+      state.examSeconds = 0;
+      startExamTimer();
+      renderQuiz();
+      showToast('Exam Mode: feedback hidden until submission');
+    });
+
+    document.getElementById('btn-submit-exam').addEventListener('click', () => {
+      state.examSubmitted = true;
+      stopExamTimer();
+      renderQuiz();
+      showToast('Exam submitted! Review your score and explanations.');
+    });
+
+    document.getElementById('btn-shuffle').addEventListener('click', () => {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      initOptionOrders(true);
+      state.currentIndex = 0;
+      renderQuiz();
+      showToast('Shuffled all questions and answer choices');
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuiz();
+      }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      const ids = getFilteredQuestionIds();
+      if (state.currentIndex < ids.length - 1) {
+        state.currentIndex++;
+        renderQuiz();
+      }
+    });
+
+    document.getElementById('btn-flag').addEventListener('click', () => {
+      const ids = getFilteredQuestionIds();
+      if (!ids.length) return;
+      const qId = ids[state.currentIndex];
+      if (state.flagged[qId]) {
+        delete state.flagged[qId];
+        showToast('Removed flag');
+      } else {
+        state.flagged[qId] = true;
+        showToast('Item flagged for review');
+      }
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById('btn-back-all').addEventListener('click', () => {
+      state.topicFilter = 'all';
+      state.currentIndex = 0;
+      document.getElementById('topic-select').value = 'all';
+      renderQuiz();
+    });
+
+    document.getElementById('btn-retry-missed-banner').addEventListener('click', () => {
+      state.mode = 'practice';
+      state.examSubmitted = false;
+      state.topicFilter = 'missed';
+      state.currentIndex = 0;
+      document.getElementById('topic-select').value = 'missed';
+      renderQuiz();
+    });
+
+    document.getElementById('btn-view-mastery-banner').addEventListener('click', () => switchTab('stats'));
+
+    document.getElementById('btn-practice-missed').addEventListener('click', () => {
+      state.mode = 'practice';
+      state.topicFilter = 'missed';
+      state.currentIndex = 0;
+      document.getElementById('topic-select').value = 'missed';
+      switchTab('quiz');
+    });
+
+    document.getElementById('btn-practice-flagged').addEventListener('click', () => {
+      state.mode = 'practice';
+      state.topicFilter = 'flagged';
+      state.currentIndex = 0;
+      document.getElementById('topic-select').value = 'flagged';
+      switchTab('quiz');
+    });
+
+    // Reset modal
+    document.getElementById('btn-open-reset').addEventListener('click', () => {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    });
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+      document.getElementById('reset-modal').classList.add('hidden');
+    });
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      state.answers = {};
+      state.flagged = {};
+      state.currentIndex = 0;
+      state.examSubmitted = false;
+      state.examSeconds = 0;
+      saveState();
+      document.getElementById('reset-modal').classList.add('hidden');
+      renderQuiz();
+      if (state.activeTab === 'stats') renderStats();
+      showToast('All quiz progress has been reset');
+    });
+
+    // Notes search
+    document.getElementById('notes-search').addEventListener('input', (e) => {
+      renderNotes(e.target.value);
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (state.activeTab !== 'quiz') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (!document.getElementById('reset-modal').classList.contains('hidden')) return;
+
+      const ids = getFilteredQuestionIds();
+      if (!ids.length) return;
+      const qId = ids[state.currentIndex];
+      const optOrder = state.optionOrders[qId] || [0, 1, 2, 3];
+
+      const key = e.key.toLowerCase();
+      if (key === 'arrowright' || key === 'n') {
+        if (state.currentIndex < ids.length - 1) {
+          state.currentIndex++;
+          renderQuiz();
+        }
+      } else if (key === 'arrowleft' || key === 'p') {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderQuiz();
+        }
+      } else if (key === 'f') {
+        document.getElementById('btn-flag').click();
+      } else if (['a', 'b', 'c', 'd', '1', '2', '3', '4'].includes(key)) {
+        const idxMap = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+        const displayIdx = idxMap[key];
+        if (optOrder[displayIdx] !== undefined) {
+          selectOption(qId, optOrder[displayIdx]);
+        }
+      }
+    });
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    loadState();
+    initOptionOrders(false);
+    renderNotes('');
+    renderQuiz();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
